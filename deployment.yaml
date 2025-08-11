@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: el-t5-node-deployment
+  labels:
+    app: el-t5-node
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: el-t5-node
+  template:
+    metadata:
+      labels:
+        app: el-t5-node
+    spec:
+      containers:
+        - name: el-t5-node-container
+          image: el-t5-node:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
